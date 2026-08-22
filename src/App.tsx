@@ -1,6 +1,8 @@
-import { Focus, MousePointerClick, Keyboard, Send, Flower, Sparkles } from 'lucide-react';
-import { PersonalAgent } from './components/PersonalAgent';
-import { useState, useEffect } from 'react';
+import { Focus, MousePointerClick, Keyboard, Send, Flower, Sparkles, Download } from 'lucide-react';
+import { useState, useEffect, Suspense, lazy } from 'react';
+import { motion } from 'framer-motion';
+
+const PersonalAgent = lazy(() => import('./components/PersonalAgent').then(m => ({ default: m.PersonalAgent })));
 
 function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -83,7 +85,7 @@ function App() {
         </div>
 
         {/* Hero Section */}
-        <section id="about" className="pb-16 animate-fade-in-up">
+        <motion.section id="about" className="pb-16" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-100px" }} transition={{ duration: 0.6 }}>
           <div
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-900/30 border border-brand-500/20 text-brand-400 text-xs font-semibold mb-6">
             <span className="relative flex h-2 w-2">
@@ -127,24 +129,16 @@ function App() {
               </svg>
               LinkedIn
             </a>
-            <a href="https://drive.google.com/file/d/1-9ZLWA1T2aaGN43osiImZOAbd9LksnSD/view?usp=sharing" target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 glass-card hover:bg-zinc-800 rounded-lg text-sm font-medium transition-colors border border-zinc-700">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" x2="8" y1="13" y2="13" />
-                <line x1="16" x2="8" y1="17" y2="17" />
-                <line x1="10" x2="8" y1="9" y2="9" />
-              </svg>
-              Resume / CV
+            <a href="/resume.pdf" download="Atisha_Resume.pdf"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-brand-500/10 hover:bg-brand-500/20 text-brand-400 rounded-lg text-sm font-medium transition-colors border border-brand-500/30">
+              <Download className="w-4 h-4" />
+              Download Resume
             </a>
           </div>
-        </section>
+        </motion.section>
 
         {/* Education & Skills Section */}
-        <section id="experience" className="py-16 border-t border-slate-800/50">
+        <motion.section id="experience" className="py-16 border-t border-slate-800/50" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-100px" }} transition={{ duration: 0.6 }}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             
             {/* Education Timeline */}
@@ -153,10 +147,25 @@ function App() {
                 <div className="w-10 h-10 rounded-xl bg-brand-500/20 border border-brand-500/30 flex items-center justify-center text-brand-400 shadow-inner">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                 </div>
-                Education Background
+                Experience & Education
               </h2>
               <div className="relative border-l border-slate-700/50 ml-4 space-y-8 pb-4">
                 
+                <div className="relative pl-8 group">
+                  <span className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-yellow-400 ring-4 ring-zinc-950 group-hover:scale-125 transition-transform shadow-[0_0_10px_rgba(250,204,21,0.5)]"></span>
+                  <div className="glass-card p-5 rounded-xl hover:border-yellow-500/30 transition-colors border border-yellow-500/20 bg-yellow-500/5 relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-24 h-24 bg-yellow-500/10 rounded-full blur-2xl"></div>
+                    <div className="text-xs text-yellow-400 font-bold tracking-wider uppercase mb-1 flex items-center justify-between">
+                      <span>Present</span>
+                      <span className="flex items-center gap-1 bg-yellow-500/20 px-2 py-0.5 rounded text-[10px] text-yellow-300 border border-yellow-500/20">
+                        🏆 Top 15 Leaderboard
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-bold text-white mb-1 group-hover:text-yellow-300 transition-colors">Frontend AI Engineering Intern</h3>
+                    <p className="text-sm text-slate-300 mb-3 font-semibold">FlyRank AI</p>
+                  </div>
+                </div>
+
                 <div className="relative pl-8 group">
                   <span className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-brand-400 ring-4 ring-zinc-950 group-hover:scale-125 transition-transform"></span>
                   <div className="glass-card p-5 rounded-xl hover:border-brand-500/30 transition-colors">
@@ -322,10 +331,10 @@ function App() {
             </div>
             
           </div>
-        </section>
+        </motion.section>
 
         {/* Projects / Capstone Section */}
-        <section id="work" className="py-16 border-t border-slate-800/50">
+        <motion.section id="work" className="py-16 border-t border-slate-800/50" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-100px" }} transition={{ duration: 0.6 }}>
           <div className="flex items-center justify-between mb-10">
             <h2 className="text-3xl font-bold text-white tracking-tight">Featured Work</h2>
           </div>
@@ -427,10 +436,10 @@ function App() {
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Contact Section */}
-        <section id="contact" className="py-16 border-t border-slate-800/50">
+        <motion.section id="contact" className="py-16 border-t border-slate-800/50" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-100px" }} transition={{ duration: 0.6 }}>
           <div className="max-w-2xl mx-auto">
             <div className="text-center mb-10">
               <h2 className="text-3xl font-bold text-white tracking-tight mb-4">Let's Connect</h2>
@@ -469,7 +478,7 @@ function App() {
               </button>
             </form>
           </div>
-        </section>
+        </motion.section>
 
       </main>
 
@@ -486,7 +495,9 @@ function App() {
         </a>
         <p className="text-sm text-slate-500">Built with precision by Atisha Priyadarshani. &copy; 2026</p>
       </footer>
-      <PersonalAgent />
+      <Suspense fallback={null}>
+        <PersonalAgent />
+      </Suspense>
     </div>
   )
 }

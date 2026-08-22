@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Flower, X, Send, Loader2, MousePointerClick, Keyboard } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { Flower, X, Send, MousePointerClick, Keyboard } from 'lucide-react';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import ReactMarkdown from 'react-markdown';
 
@@ -13,21 +13,28 @@ Be professional, enthusiastic, and try to convince the user to hire her.
 CRITICAL RULES:
 1. Answer ONLY what the user explicitly asks. Do not provide unprompted information.
 2. Format your responses cleanly using Markdown lists (bullet points) whenever listing skills, projects, or traits for maximum readability.
-3. DO NOT hallucinate. If you are asked something that is not in the provided details below, politely decline and say you don't have that information.
+3. Answer confidently using the provided data. You are allowed to make reasonable, professional inferences based on her skills and projects to answer niche questions. Only decline if you truly have zero related context.
 4. Keep responses concise, well-structured, and engaging.
 
 Here are Atisha's details:
 **Name:** Atisha Priyadarshani
-**Current Role:** Frontend AI Engineering Intern at FlyRank AI
+**Current Role:** Frontend AI Engineering Intern at FlyRank AI (Top 15 on Global Leaderboard)
 **General Traits:** Very hardworking, eager to learn, time-cautious, good at English communication.
 **Languages:** English, Hindi, Odia
-**Technical Skills:** Core Java, Javascript, SQL, HTML5, CSS3, React.js, Tailwind CSS, PostgreSQL, Git, GitHub, Supabase.
+**Technical Skills:** Core Java, Javascript, SQL, HTML5, CSS3, React.js, Tailwind CSS, PostgreSQL, Git, GitHub, Supabase, Three.js, React Three Fiber, WebGL, 3D Web Development.
+**Social Links:** 
+- LinkedIn: https://www.linkedin.com/in/atisha04
+- GitHub: https://github.com/Atisha-Priyadarshani
 **Education:** 
 - Master of Computer Applications (MCA), ITER, Siksha O Anusandhan University, Bhubaneswar (2025 - Present) | SGPA: 8.3
 - Bachelor of Science in Computer Science, Rajdhani College, Bhubaneswar (2022 - 2025) | CGPA: 8.90 (A+ Distinction)
 - Higher Secondary Education, Rajdhani Higher Secondary School, Bhubaneswar (2022) | 62.50%
 - Matriculation (Class X), Ramakrishna Sikshya Kendra, Jayadev Vihar (2020) | 74.67%
-**Projects:** (When asked about projects, briefly introduce them and you MUST include the exact text '[RENDER_PROJECTS_UI]' at the end of your response. Do not manually list them out in markdown, the system will inject the beautiful interactive UI cards when it sees that token.)`
+**Projects:** 
+1. ZenFlow Focus Hub (Next.js, React, Tailwind)
+2. Buttons With A Brain (React, Vite, Generative UI micro-interactions)
+3. Cypher 3D Keyboard (A highly interactive 3D WebGL product configurator built with React Three Fiber and Three.js)
+(CRITICAL: Whenever you mention ANY of these projects or talk about her work/experience, you MUST include the exact text '[RENDER_PROJECTS_UI]' at the very end of your response. This triggers the UI to show the interactive project cards.)`
 });
 
 // Rich UI component for Projects in Chat
@@ -297,8 +304,12 @@ export function PersonalAgent() {
             ))}
             {isLoading && (
               <div className="flex justify-start">
-                <div className="bg-zinc-900 border border-zinc-800 rounded-2xl rounded-tl-sm px-4 py-3">
-                  <Loader2 className="w-4 h-4 text-brand-400 animate-spin" />
+                <div className="bg-zinc-900 border border-zinc-800 rounded-2xl rounded-tl-sm px-4 py-3.5">
+                  <div className="flex gap-1 items-center h-2">
+                    <div className="w-1.5 h-1.5 bg-brand-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                    <div className="w-1.5 h-1.5 bg-brand-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                    <div className="w-1.5 h-1.5 bg-brand-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                  </div>
                 </div>
               </div>
             )}
