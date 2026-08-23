@@ -176,6 +176,22 @@ export function PersonalAgent() {
     setMessages(prev => [...prev, { id: userMsgId, role: 'user', text: userMessage }]);
     setIsLoading(true);
 
+    // Rate Limiting Logic (Max 20 messages per session)
+    const sessionKey = 'ai_chat_count';
+    const currentCount = parseInt(sessionStorage.getItem(sessionKey) || '0', 10);
+    
+    if (currentCount >= 20) {
+      setTimeout(() => {
+        setMessages(prev => [...prev, { 
+          id: botMsgId, 
+          role: 'model', 
+          text: "I've reached my maximum conversation limit for this session! If you'd like to chat more, please reach out to Atisha directly via LinkedIn or Email." 
+        }]);
+        setIsLoading(false);
+      }, 1000);
+      return;
+    }
+
     try {
       // Filter out the initial welcome message since Gemini requires history to start with a 'user' role
       const history = currentHistory
@@ -190,6 +206,9 @@ export function PersonalAgent() {
 
       const chat = model.startChat({ history });
       const result = await chat.sendMessageStream(userMessage);
+      
+      // Successfully sent message, increment counter
+      sessionStorage.setItem(sessionKey, (currentCount + 1).toString());
       
       let fullResponse = '';
       for await (const chunk of result.stream) {
@@ -321,6 +340,7 @@ export function PersonalAgent() {
               type="text" 
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              maxLength={150}
               placeholder="Ask about Atisha's skills..."
               className="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
             />
